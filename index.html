@@ -56,23 +56,39 @@ a{color:#c49a4a}a:hover{color:#e2bd72}
 html,body{overflow-x:hidden}
 .ag-days{scrollbar-color:#4a443d transparent;scrollbar-width:thin}
 .ag-days::-webkit-scrollbar{height:6px}.ag-days::-webkit-scrollbar-thumb{background:#4a443d}.ag-days::-webkit-scrollbar-track{background:transparent}
+
+.ht-right{display:flex;align-items:center;gap:28px}
+.ht-lang{display:flex;align-items:center;border:1px solid rgba(196,154,74,.45)}
+.ht-lang button{appearance:none;background:none;border:0;margin:0;padding:7px 9px;min-width:36px;min-height:32px;font:500 12px/1 Jost,Arial,sans-serif;letter-spacing:1.5px;color:#a39a8f;cursor:pointer;transition:color .15s,background-color .15s}
+.ht-lang button+button{border-left:1px solid rgba(196,154,74,.3)}
+.ht-lang button:hover{color:#efe9df}
+.ht-lang button[aria-pressed="true"]{background:#c49a4a;color:#0e0d0c}
+.ht-lang button:focus-visible{outline:2px solid #c49a4a;outline-offset:2px}
+html:not([lang="es"]) .ht-sec{display:none !important}
+@media (max-width:1000px){.ht-head>div{position:relative}.ht-right{flex-basis:100%}.ht-lang{position:absolute;top:16px;right:24px}.ht-head>div>a{padding-right:140px}}
+@media (max-width:480px){.ht-head>div>a{padding-right:0}.ht-head>div>a>span{font-size:16px !important;letter-spacing:1.5px !important}.ht-right nav{gap:14px !important;font-size:12px !important;letter-spacing:1px !important;flex-wrap:wrap !important}.ht-lang button{min-width:30px;padding:7px 6px;font-size:11px;letter-spacing:1px}.ht-head>div>a img{width:34px !important;height:32px !important}}
 </style>
 </head>
 <body>
 <div class="lat" style="position: relative; min-height: 100vh; background-color: #0e0d0c; color: #efe9df; font-family: Jost, Arial, sans-serif">
 
-<header style="position: sticky; top: 0; z-index: 20; background: rgba(14,13,12,0.92); border-bottom: 1px solid rgba(196,154,74,0.25)">
+<header class="ht-head" style="position: sticky; top: 0; z-index: 20; background: rgba(14,13,12,0.92); border-bottom: 1px solid rgba(196,154,74,0.25)">
   <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
     <a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #efe9df">
       <img src="img/logo.png" alt="" style="width: 40px; height: 37px; object-fit: contain">
       <span style="font-family: Italiana, Georgia, serif; font-size: 26px; letter-spacing: 3px">HORUS TATTOO</span>
     </a>
+    <div class="ht-right">
     <nav aria-label="Principal" style="display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap">
       <a href="#obra" style="color: #d9d2c6; text-decoration: none">Obra</a>
       <a href="#sobre-mi" style="color: #d9d2c6; text-decoration: none">Sobre mí</a>
       <a href="#proceso" style="color: #d9d2c6; text-decoration: none">Proceso</a>
       <a href="#agenda" style="color: #d9d2c6; text-decoration: none">Agenda</a>
     </nav>
+      <div class="ht-lang" role="group" aria-label="Idioma · Language">
+        <button type="button" data-l="es" lang="es" title="Español">ES</button><button type="button" data-l="en" lang="en" title="English">EN</button><button type="button" data-l="fr" lang="fr" title="Français">FR</button><button type="button" data-l="pt" lang="pt" title="Português">PT</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -292,19 +308,53 @@ html,body{overflow-x:hidden}
 </div>
 <script>
 (function(){
+  var D={"Obra": ["Work", "Œuvre", "Obra"], "Sobre mí": ["About", "À propos", "Sobre mim"], "Proceso": ["Process", "Processus", "Processo"], "Agenda": ["Book", "Rendez-vous", "Agendar"], "Tatuaje a mano alzada y diseños especiales": ["Freehand tattooing and bespoke designs", "Tatouage à main levée et créations sur mesure", "Tatuagem à mão livre e designs exclusivos"], "Puntillismo, líneas y flujo de la energía, geometría sagrada.": ["Dotwork, lines and the flow of energy, sacred geometry.", "Dotwork, lignes et flux d'énergie, géométrie sacrée.", "Pontilhismo, linhas e fluxo de energia, geometria sagrada."], "Agenda una llamada": ["Book a call", "Réserver un appel", "Agende uma chamada"], "Estudio privado en Acatitlán, Rincón de Estradas, Valle de Bravo · Solo con cita": ["Private studio in Acatitlán, Rincón de Estradas, Valle de Bravo · By appointment only", "Studio privé à Acatitlán, Rincón de Estradas, Valle de Bravo · Uniquement sur rendez-vous", "Estúdio privado em Acatitlán, Rincón de Estradas, Valle de Bravo · Somente com hora marcada"], "Un amuleto para tu vida": ["A talisman for your life", "Un talisman pour ta vie", "Um amuleto para a sua vida"], "Cada tatuaje nace de escucharte: extraigo tu esencia, tu energía, tus virtudes y los mensajes de tu alma, y los traduzco en geometría sobre la piel. Una pieza única que te acompaña y te protege.": ["Every tattoo is born from listening to you: I draw out your essence, your energy, your virtues and the messages of your soul, and translate them into geometry on the skin. A unique piece that stays with you and protects you.", "Chaque tatouage naît de l'écoute : je recueille ton essence, ton énergie, tes qualités et les messages de ton âme, et je les traduis en géométrie sur la peau. Une pièce unique qui t'accompagne et te protège.", "Cada tatuagem nasce de escutar você: extraio a sua essência, a sua energia, as suas virtudes e as mensagens da sua alma, e as traduzo em geometria sobre a pele. Uma peça única que acompanha e protege você."], "Obra · Work": ["Work", "Œuvre", "Obra"], "Mandalas y geometría sagrada": ["Mandalas & sacred geometry", "Mandalas et géométrie sacrée", "Mandalas e geometria sagrada"], "Mangas, manos y flujo de energía": ["Sleeves, hands & energy flow", "Manchettes, mains et flux d'énergie", "Mangas, mãos e fluxo de energia"], "Línea y figura": ["Line & figure", "Ligne et figure", "Linha e figura"], "Sobre mí · About me": ["About me", "À propos de moi", "Sobre mim"], "Arquitectura sobre la piel": ["Architecture on the skin", "Architecture sur la peau", "Arquitetura sobre a pele"], "Tras once años como tatuador profesional, mi hilo creativo me llevó a la arquitectura y dejé el tatuaje un tiempo para dedicarme a ella al 100 %. En 2026 regreso con una mirada renovada: llevo lo aprendido en la arquitectura, la madre de las artes, a la arquitectura más íntima, nuestro cuerpo, sobre la piel.": ["After eleven years as a professional tattoo artist, my creative path led me to architecture, and I set tattooing aside for a while to devote myself to it fully. In 2026 I return with fresh eyes: I bring what I learned from architecture, the mother of the arts, to our most intimate architecture, the body, on the skin.", "Après onze ans comme tatoueur professionnel, mon chemin créatif m'a mené vers l'architecture et j'ai mis le tatouage de côté pour m'y consacrer pleinement. En 2026, je reviens avec un regard neuf : j'apporte ce que m'a appris l'architecture, mère des arts, à l'architecture la plus intime, notre corps, sur la peau.", "Depois de onze anos como tatuador profissional, meu caminho criativo me levou à arquitetura e deixei a tatuagem por um tempo para me dedicar a ela por completo. Em 2026 volto com um novo olhar: levo o que aprendi na arquitetura, a mãe das artes, à arquitetura mais íntima, o nosso corpo, sobre a pele."], "Empiezo a tatuar a los 17 años": ["I start tattooing at 17", "Je commence à tatouer à 17 ans", "Começo a tatuar aos 17 anos"], "Certificado higiénico-sanitario": ["Health and hygiene certificate", "Certificat d'hygiène et de salubrité", "Certificado de higiene e segurança sanitária"], "Profesor en la Escuela del Tatuaje, Madrid": ["Teacher at the Escuela del Tatuaje, Madrid", "Professeur à l'Escuela del Tatuaje, Madrid", "Professor na Escuela del Tatuaje, Madri"], "11 años": ["11 years", "11 ans", "11 anos"], "Como tatuador profesional": ["As a professional tattoo artist", "Comme tatoueur professionnel", "Como tatuador profissional"], "Regreso al tatuaje a mano alzada": ["Return to freehand tattooing", "Retour au tatouage à main levée", "Volta à tatuagem à mão livre"], "Cómo trabajo · How I work": ["How I work", "Ma façon de travailler", "Como eu trabalho"], "Del encuentro a la pieza terminada": ["From first meeting to finished piece", "De la rencontre à la pièce achevée", "Do encontro à peça finalizada"], "Dibujo a mano alzada directamente sobre tu cuerpo, así que cada pieza se construye contigo, paso a paso.": ["I draw freehand directly on your body, so every piece is built with you, step by step.", "Je dessine à main levée directement sur ton corps : chaque pièce se construit avec toi, pas à pas.", "Desenho à mão livre diretamente no seu corpo, então cada peça é construída com você, passo a passo."], "Llamada de reconocimiento": ["Discovery call", "Appel de découverte", "Chamada de apresentação"], "30 minutos por videollamada para conocernos y escuchar tu idea. Al terminar reservamos tu primera sesión.": ["A 30-minute video call to meet and hear your idea. At the end we book your first session.", "30 minutes en visio pour faire connaissance et écouter ton idée. À la fin, nous réservons ta première séance.", "30 minutos por videochamada para nos conhecermos e ouvir a sua ideia. No final, reservamos a sua primeira sessão."], "Cita presencial y diseño sobre la piel": ["In-person session and design on the skin", "Rendez-vous en personne et dessin sur la peau", "Encontro presencial e desenho sobre a pele"], "En la primera sesión dibujo sobre tu cuerpo para encajar las proporciones y la dinámica del tatuaje. Desde ahí decidimos juntos: si el diseño nos gusta a los dos, empezamos a tatuar ese mismo día marcando todas las líneas trabajadas; si hace falta, seguimos elaborando el diseño sobre papel y en otras sesiones presenciales.": ["In the first session I draw on your body to fit the proportions and the movement of the tattoo. From there we decide together: if we both love the design, we start tattooing that same day, marking all the worked lines; if needed, we keep developing the design on paper and in further in-person sessions.", "Lors de la première séance, je dessine sur ton corps pour ajuster les proportions et la dynamique du tatouage. Ensuite, nous décidons ensemble : si le dessin nous plaît à tous les deux, nous commençons à tatouer le jour même en marquant toutes les lignes travaillées ; sinon, nous continuons à élaborer le dessin sur papier et lors d'autres séances en personne.", "Na primeira sessão desenho no seu corpo para ajustar as proporções e a dinâmica da tatuagem. A partir daí decidimos juntos: se o desenho agradar a nós dois, começamos a tatuar no mesmo dia, marcando todas as linhas trabalhadas; se for preciso, seguimos desenvolvendo o desenho no papel e em outras sessões presenciais."], "Sesiones hasta terminar": ["Sessions until it's finished", "Séances jusqu'à la fin", "Sessões até terminar"], "Seguimos con una sesión cada semana o cada dos semanas hasta completar la pieza.": ["We continue with a session every week or every two weeks until the piece is complete.", "Nous continuons avec une séance chaque semaine ou toutes les deux semaines jusqu'à ce que la pièce soit terminée.", "Seguimos com uma sessão por semana ou a cada duas semanas até completar a peça."], "Retoques garantizados": ["Guaranteed touch-ups", "Retouches garanties", "Retoques garantidos"], "Tu tatuaje tiene garantía de retoques durante 2 meses después de terminarlo.": ["Your tattoo comes with a touch-up guarantee for 2 months after it's finished.", "Ton tatouage bénéficie d'une garantie de retouches pendant 2 mois après sa réalisation.", "Sua tatuagem tem garantia de retoques por 2 meses depois de finalizada."], "Reserva · Booking": ["Booking", "Réservation", "Reserva"], "Tras la llamada de 30 min": ["After the 30-min call", "Après l'appel de 30 min", "Após a chamada de 30 min"], "Edad mínima · Minimum age": ["Minimum age", "Âge minimum", "Idade mínima"], "18 años": ["18 years old", "18 ans", "18 anos"], "Agenda · Book a call": ["Book a call", "Réserver un appel", "Agende uma chamada"], "30 minutos por videollamada para conocernos, escuchar tu idea y ver juntos qué pieza quiere nacer. Sin compromiso: al terminar, si quieres, reservamos tu primera sesión.": ["A 30-minute video call to meet, hear your idea and see together which piece wants to be born. No commitment: at the end, if you like, we book your first session.", "30 minutes en visio pour faire connaissance, écouter ton idée et voir ensemble quelle pièce veut naître. Sans engagement : à la fin, si tu le souhaites, nous réservons ta première séance.", "30 minutos por videochamada para nos conhecermos, ouvir a sua ideia e ver juntos que peça quer nascer. Sem compromisso: no final, se quiser, reservamos a sua primeira sessão."], "Elige el día": ["Choose a day", "Choisis le jour", "Escolha o dia"], "Cargando horarios…": ["Loading times…", "Chargement des horaires…", "Carregando horários…"], "Elige la hora": ["Choose a time", "Choisis l'heure", "Escolha o horário"], "libre": ["free", "libre", "livre"], "ocupada": ["taken", "occupé", "ocupado"], "Tus datos ·": ["Your details ·", "Tes coordonnées ·", "Seus dados ·"], "Nombre": ["Name", "Nom", "Nome"], "Correo": ["Email", "E-mail", "E-mail"], "Teléfono / WhatsApp": ["Phone / WhatsApp", "Téléphone / WhatsApp", "Telefone / WhatsApp"], "Zona del cuerpo": ["Body area", "Zone du corps", "Região do corpo"], "Tu idea": ["Your idea", "Ton idée", "Sua ideia"], "Confirmo que tengo 18 años o más": ["I confirm I am 18 or older", "Je confirme avoir 18 ans ou plus", "Confirmo que tenho 18 anos ou mais"], "Confirmar llamada": ["Confirm call", "Confirmer l'appel", "Confirmar chamada"], "Recibirás la invitación por correo. ¿Prefieres escribir?": ["You'll receive the invitation by email. Prefer to write?", "Tu recevras l'invitation par e-mail. Tu préfères écrire ?", "Você vai receber o convite por e-mail. Prefere escrever?"], "Háblame por WhatsApp": ["Message me on WhatsApp", "Écris-moi sur WhatsApp", "Fale comigo pelo WhatsApp"], "HORUS TATTOO · ARQUITECTURA SOBRE LA PIEL": ["HORUS TATTOO · ARCHITECTURE ON THE SKIN", "HORUS TATTOO · ARCHITECTURE SUR LA PEAU", "HORUS TATTOO · ARQUITETURA SOBRE A PELE"], "Acatitlán, Rincón de Estradas, Valle de Bravo · Solo con cita": ["Acatitlán, Rincón de Estradas, Valle de Bravo · By appointment only", "Acatitlán, Rincón de Estradas, Valle de Bravo · Uniquement sur rendez-vous", "Acatitlán, Rincón de Estradas, Valle de Bravo · Somente com hora marcada"], "Mano radiante: tatuaje de geometría sagrada en mano y antebrazo": ["Radiant hand: sacred geometry tattoo on hand and forearm", "Main rayonnante : tatouage de géométrie sacrée sur la main et l'avant-bras", "Mão radiante: tatuagem de geometria sagrada na mão e no antebraço"], "Tatuaje de Horus · Mandalas y geometría sagrada": ["Tattoo by Horus · Mandalas & sacred geometry", "Tatouage de Horus · Mandalas et géométrie sacrée", "Tatuagem de Horus · Mandalas e geometria sagrada"], "Tatuaje de Horus · Mangas, manos y flujo de energía": ["Tattoo by Horus · Sleeves, hands & energy flow", "Tatouage de Horus · Manchettes, mains et flux d'énergie", "Tatuagem de Horus · Mangas, mãos e fluxo de energia"], "Tatuaje de Horus · Línea y figura": ["Tattoo by Horus · Line & figure", "Tatouage de Horus · Ligne et figure", "Tatuagem de Horus · Linha e figura"], "Ej. antebrazo, espalda…": ["e.g. forearm, back…", "ex. avant-bras, dos…", "Ex.: antebraço, costas…"], "Cuéntame brevemente qué te gustaría tatuarte": ["Tell me briefly what you'd like to get tattooed", "Raconte-moi brièvement ce que tu aimerais te faire tatouer", "Conte brevemente o que você gostaria de tatuar"], "Principal": ["Main", "Principal", "Principal"], "Días disponibles": ["Available days", "Jours disponibles", "Dias disponíveis"], "Escribir a Horus por WhatsApp": ["Message Horus on WhatsApp", "Écrire à Horus sur WhatsApp", "Escrever para Horus pelo WhatsApp"], "No se pudieron cargar los horarios.": ["Times could not be loaded.", "Impossible de charger les horaires.", "Não foi possível carregar os horários."], "Escríbeme por WhatsApp": ["Message me on WhatsApp", "Écris-moi sur WhatsApp", "Fale comigo pelo WhatsApp"], "No hay horas libres en las próximas semanas.": ["No free times in the coming weeks.", "Aucun créneau libre dans les prochaines semaines.", "Não há horários livres nas próximas semanas."], "horas libres": ["free times", "créneaux libres", "horários livres"], "sin horas libres": ["no free times", "aucun créneau libre", "sem horários livres"], "Agendando…": ["Booking…", "Réservation…", "Agendando…"], "No se pudo agendar.": ["The call could not be booked.", "Impossible de réserver.", "Não foi possível agendar."], "No se pudo agendar. Escríbeme por WhatsApp.": ["The call could not be booked. Message me on WhatsApp.", "Impossible de réserver. Écris-moi sur WhatsApp.", "Não foi possível agendar. Fale comigo pelo WhatsApp."], "¡Llamada agendada!": ["Call booked!", "Appel réservé !", "Chamada agendada!"], "(hora de Ciudad de México).": ["(Mexico City time).", "(heure de Mexico).", "(horário da Cidade do México)."], "Te llegó la invitación a tu correo": ["The invitation has been sent to your email", "L'invitation a été envoyée à ton e-mail", "O convite chegou no seu e-mail"], "con el enlace de Google Meet": ["with the Google Meet link", "avec le lien Google Meet", "com o link do Google Meet"], "Nos vemos pronto.": ["See you soon.", "À bientôt.", "Até breve."], "La agenda en línea se activa muy pronto. Mientras tanto,": ["Online booking opens very soon. In the meantime,", "La réservation en ligne ouvre très bientôt. En attendant,", "A agenda online abre em breve. Enquanto isso,"], "escríbeme por WhatsApp": ["message me on WhatsApp", "écris-moi sur WhatsApp", "fale comigo pelo WhatsApp"], "y la agendamos.": ["and we'll book it.", "et nous le réservons.", "e agendamos."], "ocupada_aria": ["taken", "occupé", "ocupado"], "Pick a free time below. Hours are Mexico City time.": ["Pick a free time below. Times are Mexico City time.", "Choisis un créneau libre ci-dessous. Les horaires sont à l'heure de Mexico.", "Escolha um horário livre abaixo. Os horários são da Cidade do México."]}, SEC=["Dotwork, lines and the flow of energy, sacred geometry.", "A talisman for your life", "Mandalas & sacred geometry", "Sleeves, hands & energy flow", "Line & figure", "After eleven years as a professional tattoo artist I devoted myself to architecture. In 2026 I return, bringing what architecture taught me to our most intimate architecture: the body.", "A 30-minute video call to meet and talk about your idea.", "An in-person session where I draw freehand on your body. If we both love it, we start tattooing that day; if not, we keep developing the design on paper and in further sessions.", "Weekly or fortnightly sessions until the piece is complete.", "Touch-ups guaranteed for 2 months.", "After the 30-min call", "18 years old"], IDX={en:0,fr:1,pt:2}, LOC={es:'es-MX',en:'en-US',fr:'fr-FR',pt:'pt-BR'}, TITLE=["Horus Tattoo · Architecture on the skin", "Horus Tattoo · Architecture sur la peau", "Horus Tattoo · Arquitetura sobre a pele"], ES_TITLE="Horus Tattoo · Arquitectura sobre la piel";
+  var lang='es';
+  window.HT={t:function(s){return lang==='es'||!D[s]?s:D[s][IDX[lang]]},loc:function(){return LOC[lang]},lang:function(){return lang}};
+  var nodes=[], attrs=[];
+  function init(){
+    var skip={SCRIPT:1,STYLE:1,NOSCRIPT:1};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(skip[n.parentNode.nodeName]||n.parentNode.closest('#ag-days,#ag-slots,#ag-ok,.ht-lang'))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    var n; while((n=w.nextNode())){var k=n.nodeValue.trim(); if(D[k]) nodes.push([n,n.nodeValue,k]);
+      if(SEC.indexOf(k)>=0){var e=n.parentNode; if(e.childElementCount===0&&e.textContent.trim()===k) e.classList.add('ht-sec')}}
+    ['alt','placeholder','aria-label'].forEach(function(a){
+      [].forEach.call(document.body.querySelectorAll('['+a+']'),function(e){var v=e.getAttribute(a); if(D[v]) attrs.push([e,a,v])})});
+  }
+  function apply(l){
+    lang=IDX[l]!==undefined?l:'es'; var i=IDX[lang];
+    nodes.forEach(function(x){x[0].nodeValue=lang==='es'?x[1]:x[1].replace(x[2],D[x[2]][i])});
+    attrs.forEach(function(x){x[0].setAttribute(x[1],lang==='es'?x[2]:D[x[2]][i])});
+    document.documentElement.lang=lang; document.title=lang==='es'?ES_TITLE:TITLE[i];
+    [].forEach.call(document.querySelectorAll('.ht-lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang)});
+    try{localStorage.setItem('ht-lang',lang)}catch(e){}
+    if(window.HT_agRender) window.HT_agRender();
+  }
+  init();
+  var q=(location.search.match(/[?&]lang=(es|en|fr|pt)/)||[])[1], st=null; try{st=localStorage.getItem('ht-lang')}catch(e){}
+  apply(q||st||'es');
+  [].forEach.call(document.querySelectorAll('.ht-lang button'),function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-l'))})});
+})();
+</script>
+<script>
+(function(){
   var AGENDA_URL = 'https://script.google.com/macros/s/AKfycbx8xbfOump4fraqx92OhLbdb5ZpKiuAYDPm4kI_L13ceDMNCB-gv-em0UIDtO1dUmE/exec'; // ← URL de la aplicación web de Google Apps Script
   var WA = 'https://wa.me/525656393115?text=Hola%20Horus%2C%20quiero%20agendar%20una%20llamada';
   var $ = function(id){return document.getElementById(id)};
   var days=$('ag-days'), slots=$('ag-slots'), form=$('ag-form'), ok=$('ag-ok'), sel=$('ag-sel');
-  var data=null, dayIdx=-1, pick=null;
-  var fD=new Intl.DateTimeFormat('es-MX',{weekday:'short',timeZone:'UTC'}), fM=new Intl.DateTimeFormat('es-MX',{month:'short',timeZone:'UTC'}),
-      fL=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  var data=null, dayIdx=-1, pick=null, loadErr=false;
+  var T=function(s){return window.HT?HT.t(s):s}, fD, fM, fL;
+  function mkFmt(){var L=window.HT?HT.loc():'es-MX';fD=new Intl.DateTimeFormat(L,{weekday:'short',timeZone:'UTC'}); fM=new Intl.DateTimeFormat(L,{month:'short',timeZone:'UTC'}); fL=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
+  mkFmt();
+  window.HT_agRender=function(){mkFmt(); if(loadErr){showErr();return} if(data&&days.children.length&&dayIdx>=0){var keep=dayIdx; renderDays(); if(!data.dias[keep]||!data.dias[keep].huecos.some(function(h){return h.libre}))return; selectDay(keep)}};
   function dt(ymd){return new Date(ymd+'T12:00:00Z')}
   function msg(el,t,err){el.innerHTML='<p class="ag-msg'+(err?' ag-err':'')+'">'+t+'</p>'}
-  if(!AGENDA_URL){msg(days,'La agenda en línea se activa muy pronto. Mientras tanto, <a href="'+WA+'" target="_blank" rel="noopener">escríbeme por WhatsApp</a> y la agendamos.');return}
+  if(!AGENDA_URL){msg(days,T('La agenda en línea se activa muy pronto. Mientras tanto,')+' <a href="'+WA+'" target="_blank" rel="noopener">'+T('escríbeme por WhatsApp')+'</a> '+T('y la agendamos.'));return}
   fetch(AGENDA_URL).then(function(r){return r.json()}).then(function(j){
     if(!j.ok) throw 0; data=j; renderDays();
-  }).catch(function(){msg(days,'No se pudieron cargar los horarios. <a href="'+WA+'" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.',true)});
+  }).catch(function(){loadErr=true; showErr()});
+  function showErr(){msg(days,T('No se pudieron cargar los horarios.')+' <a href="'+WA+'" target="_blank" rel="noopener">'+T('Escríbeme por WhatsApp')+'</a>.',true)}
   function renderDays(){
     days.innerHTML='';
     var first=-1;
@@ -312,11 +362,11 @@ html,body{overflow-x:hidden}
       var free=d.huecos.filter(function(h){return h.libre}).length;
       var b=document.createElement('button'); b.type='button'; b.className='ag-day'; b.setAttribute('role','option');
       var x=dt(d.fecha); b.innerHTML='<small>'+fD.format(x)+'</small><b>'+x.getUTCDate()+'</b><small>'+fM.format(x)+'</small>';
-      b.setAttribute('aria-label',fL.format(x)+(free?', '+free+' horas libres':', sin horas libres'));
+      b.setAttribute('aria-label',fL.format(x)+(free?', '+free+' '+T('horas libres'):', '+T('sin horas libres')));
       if(!free) b.disabled=true; else if(first<0) first=i;
       b.onclick=function(){selectDay(i)}; days.appendChild(b);
     });
-    if(first<0){msg(slots,'No hay horas libres en las próximas semanas. <a href="'+WA+'" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.');return}
+    if(first<0){msg(slots,T('No hay horas libres en las próximas semanas.')+' <a href="'+WA+'" target="_blank" rel="noopener">'+T('Escríbeme por WhatsApp')+'</a>.');return}
     selectDay(first);
   }
   function selectDay(i){
@@ -326,7 +376,7 @@ html,body{overflow-x:hidden}
     data.dias[i].huecos.forEach(function(h){
       var b=document.createElement('button'); b.type='button'; b.className='ag-slot'; b.textContent=h.hora;
       b.setAttribute('aria-pressed','false');
-      if(!h.libre){b.disabled=true; b.setAttribute('aria-label',h.hora+' ocupada')}
+      if(!h.libre){b.disabled=true; b.setAttribute('aria-label',h.hora+' '+T('ocupada'))}
       b.onclick=function(){
         pick=h; [].forEach.call(slots.children,function(s){s.setAttribute('aria-pressed',s===b)});
         sel.textContent=fL.format(dt(data.dias[i].fecha))+' · '+h.hora+' h'; form.hidden=false;
@@ -339,14 +389,14 @@ html,body{overflow-x:hidden}
     e.preventDefault(); if(!pick) return;
     var fd=new FormData(form), body={inicio:pick.inicio};
     ['nombre','email','telefono','zona','idea'].forEach(function(k){body[k]=fd.get(k)||''});
-    var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Agendando…';
+    var btn=form.querySelector('button'); btn.disabled=true; btn.textContent=T('Agendando…');
     fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(j){
-        if(!j.ok){alert(j.error||'No se pudo agendar.'); btn.disabled=false; btn.textContent='Confirmar llamada'; location.reload(); return}
+        if(!j.ok){alert(j.error||T('No se pudo agendar.')); btn.disabled=false; btn.textContent=T('Confirmar llamada'); location.reload(); return}
         form.hidden=true; slots.innerHTML=''; days.innerHTML='';
-        ok.hidden=false; ok.innerHTML='<b>¡Llamada agendada!</b>'+j.cuando+' (hora de Ciudad de México).<br>Te llegó la invitación a tu correo'+(j.meet?' con el enlace de Google Meet':'')+'. Nos vemos pronto.';
+        ok.hidden=false; var when=fL.format(dt(data.dias[dayIdx].fecha))+' · '+pick.hora+' h'; ok.innerHTML='<b>'+T('¡Llamada agendada!')+'</b> '+when+' '+T('(hora de Ciudad de México).')+'<br>'+T('Te llegó la invitación a tu correo')+(j.meet?' '+T('con el enlace de Google Meet'):'')+'. '+T('Nos vemos pronto.');
         ok.scrollIntoView({behavior:'smooth',block:'center'});
-      }).catch(function(){alert('No se pudo agendar. Escríbeme por WhatsApp.'); btn.disabled=false; btn.textContent='Confirmar llamada'});
+      }).catch(function(){alert(T('No se pudo agendar. Escríbeme por WhatsApp.')); btn.disabled=false; btn.textContent=T('Confirmar llamada')});
   };
 })();
 </script>
